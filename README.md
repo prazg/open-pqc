@@ -142,18 +142,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File vpn/tests/Verify-Kit.ps1
 ```
 
 ---
-
-## Publishing This Repo to GitHub
-
-1. Create a new empty public repository named `open-pqc` at https://github.com/new (do **not** initialize with a README or license).
-2. Run:
-   ```bash
-   git remote add origin https://github.com/<your-username>/open-pqc.git
-   git push -u origin main
-   ```
-
----
-
 ## License & Security Notice
 
 Released under the [MIT License](LICENSE). See [SECURITY.md](SECURITY.md) for threat model details, responsible disclosure instructions, and honest audit caveats.
