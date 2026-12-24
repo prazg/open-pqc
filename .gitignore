@@ -1,0 +1,9 @@
+node_modules/
+*.key.json
+*.pqc
+vpn/config.json
+vpn/profiles/
+*.ovpn
+*.conf
+*.log
+.env

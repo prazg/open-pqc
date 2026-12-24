@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="open-pqc-token" content="__OPEN_PQC_TOKEN__">
+  <title>open-pqc — Universal Post-Quantum Encryption</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <h1>open-pqc</h1>
+        <p class="subtitle">Offline Post-Quantum Encryption Workbench · Hybrid X25519 + ML-KEM · ML-DSA · AES-256-GCM</p>
+      </div>
+      <div id="runtime-badge" class="badge badge-loading">Checking OpenSSL…</div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="keys" type="button">Identity &amp; Keys</button>
+      <button class="tab" data-tab="crypt" type="button">Encrypt / Decrypt</button>
+      <button class="tab" data-tab="sign" type="button">Sign &amp; Verify</button>
+      <button class="tab" data-tab="inspect" type="button">Inspect</button>
+    </nav>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Tab 1: Keys -->
+    <section id="tab-keys" class="panel">
+      <div class="card">
+        <h2>Generate Post-Quantum Identity</h2>
+        <p class="hint">Keys are generated locally via Node.js 24 / OpenSSL 3.5+. Nothing leaves <code>127.0.0.1</code>.</p>
+        <div class="grid-3">
+          <label>Label
+            <input id="kg-label" type="text" value="my-identity" placeholder="alice">
+          </label>
+          <label>Security Level
+            <select id="kg-level">
+              <option value="1024" selected>Category 5 — ML-KEM-1024 + ML-DSA-87 (Default)</option>
+              <option value="768">Category 3 — ML-KEM-768 + ML-DSA-65</option>
+            </select>
+          </label>
+          <label>Vault Passphrase (recommended)
+            <input id="kg-pass" type="password" placeholder="Optional for testing; use a strong passphrase">
+          </label>
+        </div>
+        <div class="actions">
+          <button id="btn-keygen" class="btn-primary" type="button">Generate Keypair</button>
+          <button id="btn-dl-pub" class="btn-secondary" type="button" disabled>Download .pub.json</button>
+          <button id="btn-dl-key" class="btn-secondary" type="button" disabled>Download .key.json</button>
+        </div>
+        <div id="kg-meta" class="meta hidden"></div>
+        <div class="grid-2">
+          <label>Public Bundle (safe to share)
+            <textarea id="kg-pub-out" readonly rows="8" placeholder="Public bundle JSON appears here…"></textarea>
+          </label>
+          <label>Private Vault (keep secret)
+            <textarea id="kg-key-out" readonly rows="8" placeholder="Private vault JSON appears here…"></textarea>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Encrypt / Decrypt -->
+    <section id="tab-crypt" class="panel hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Encrypt (Hybrid X25519 + ML-KEM)</h2>
+          <label>Recipient Public Bundle (.pub.json)
+            <textarea id="enc-pub" rows="5" placeholder="Paste recipient .pub.json here…"></textarea>
+          </label>
+          <label>Message Text (or select a file below)
+            <textarea id="enc-text" rows="4" placeholder="Type secret message…"></textarea>
+          </label>
+          <label>Or Select File
+            <input id="enc-file" type="file">
+          </label>
+          <label>Optional Sender Private Vault (to sign envelope)
+            <textarea id="enc-sign-key" rows="3" placeholder="Optional .key.json for ML-DSA envelope signature…"></textarea>
+          </label>
+          <label>Signer Passphrase (if vault encrypted)
+            <input id="enc-sign-pass" type="password" placeholder="Optional">
+          </label>
+          <div class="actions">
+            <button id="btn-encrypt" class="btn-primary" type="button">Encrypt</button>
+            <button id="btn-dl-env" class="btn-secondary" type="button" disabled>Download .pqc</button>
+          </div>
+          <label>Encrypted Envelope (.pqc)
+            <textarea id="enc-out" readonly rows="6" placeholder="Encrypted envelope JSON…"></textarea>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Decrypt &amp; Verify</h2>
+          <label>Encrypted Envelope (.pqc)
+            <textarea id="dec-env" rows="5" placeholder="Paste .pqc envelope JSON here…"></textarea>
+          </label>
+          <label>Recipient Private Vault (.key.json)
+            <textarea id="dec-key" rows="5" placeholder="Paste your .key.json here…"></textarea>
+          </label>
+          <label>Vault Passphrase (if encrypted)
+            <input id="dec-pass" type="password" placeholder="Vault passphrase">
+          </label>
+          <label>Optional Sender Public Bundle (require ML-DSA signature)
+            <textarea id="dec-verify-pub" rows="3" placeholder="Optional sender .pub.json…"></textarea>
+          </label>
+          <div class="actions">
+            <button id="btn-decrypt" class="btn-primary" type="button">Decrypt</button>
+            <button id="btn-dl-dec" class="btn-secondary" type="button" disabled>Download Plaintext File</button>
+          </div>
+          <div id="dec-meta" class="meta hidden"></div>
+          <label>Decrypted Plaintext Preview
+            <textarea id="dec-out" readonly rows="6" placeholder="Decrypted output appears here…"></textarea>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Sign / Verify -->
+    <section id="tab-sign" class="panel hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Sign (ML-DSA)</h2>
+          <label>Message or File
+            <textarea id="sig-text" rows="4" placeholder="Type message to sign…"></textarea>
+          </label>
+          <input id="sig-file" type="file">
+          <label>Signer Private Vault (.key.json)
+            <textarea id="sig-key" rows="5" placeholder="Paste your .key.json…"></textarea>
+          </label>
+          <label>Vault Passphrase (if encrypted)
+            <input id="sig-pass" type="password" placeholder="Vault passphrase">
+          </label>
+          <div class="actions">
+            <button id="btn-sign" class="btn-primary" type="button">Create Signature</button>
+            <button id="btn-dl-sig" class="btn-secondary" type="button" disabled>Download .sig.json</button>
+          </div>
+          <label>Detached Signature (.sig.json)
+            <textarea id="sig-out" readonly rows="6"></textarea>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Verify (ML-DSA)</h2>
+          <label>Original Message (or select file below)
+            <textarea id="ver-text" rows="4" placeholder="Paste exact original message…"></textarea>
+          </label>
+          <input id="ver-file" type="file">
+          <label>Detached Signature (.sig.json)
+            <textarea id="ver-sig" rows="5" placeholder="Paste .sig.json…"></textarea>
+          </label>
+          <label>Signer Public Bundle (.pub.json)
+            <textarea id="ver-pub" rows="5" placeholder="Paste signer .pub.json…"></textarea>
+          </label>
+          <div class="actions">
+            <button id="btn-verify" class="btn-primary" type="button">Verify Signature</button>
+          </div>
+          <div id="ver-result" class="meta hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Inspect -->
+    <section id="tab-inspect" class="panel hidden">
+      <div class="card">
+        <h2>Inspect Any open-pqc JSON Artifact</h2>
+        <p class="hint">Safely inspect public keys, vaults, envelopes, or detached signatures without touching secret material.</p>
+        <label>JSON Artifact (.pub.json / .key.json / .pqc / .sig.json)
+          <textarea id="insp-in" rows="8" placeholder="Paste any open-pqc JSON artifact…"></textarea>
+        </label>
+        <div class="actions">
+          <button id="btn-inspect" class="btn-primary" type="button">Inspect</button>
+        </div>
+        <pre id="insp-out" class="codebox hidden"></pre>
+      </div>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

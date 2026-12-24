@@ -1,0 +1,27 @@
+{
+  "vpsHost": "YOUR_VPS_IP_OR_HOSTNAME",
+  "vpsPort": 22,
+  "vpsUser": "root",
+  "sshKeyPath": "~/.ssh/id_ed25519",
+  "clientName": "windows-pc",
+  "dnsServers": [
+    "9.9.9.9",
+    "1.1.1.1"
+  ],
+  "wireguard": {
+    "port": 51820,
+    "subnet": "10.66.66.0/24",
+    "serverIp": "10.66.66.1",
+    "clientIp": "10.66.66.2"
+  },
+  "openvpn": {
+    "port": 1194,
+    "protocol": "udp",
+    "subnet": "10.66.67.0",
+    "netmask": "255.255.255.0",
+    "tlsGroups": "X25519MLKEM768:SecP384r1MLKEM1024",
+    "renegSec": 1800
+  },
+  "enableRosenpass": false,
+  "rosenpassPort": 9999
+}

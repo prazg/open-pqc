@@ -1,0 +1,48 @@
+{
+  "name": "open-pqc",
+  "version": "1.0.0",
+  "description": "Open-access universal post-quantum encryption suite: hybrid X25519 + ML-KEM-1024 file/message encryption, ML-DSA-87 signatures, local Web UI, zero-dependency CLI & ESM library, and self-hosted PQ VPN kit.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Prajwal Ghimire",
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "ml-kem",
+    "ml-dsa",
+    "kyber",
+    "dilithium",
+    "fips-203",
+    "fips-204",
+    "x25519",
+    "hybrid-encryption",
+    "aes-256-gcm",
+    "wireguard",
+    "openvpn",
+    "zero-dependency"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "open-pqc": "./bin/open-pqc.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "ui": "node web/server.mjs",
+    "cli": "node bin/open-pqc.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "web/",
+    "docs/",
+    "vpn/",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ]
+}
