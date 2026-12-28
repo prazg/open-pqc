@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "open-pqc: Zero-Dependency Universal Post-Quantum Encryption Suite"
+message: "If you use open-pqc in your research, security tooling, or post-quantum migration workflows, please cite this software."
+type: software
+authors:
+  - family-names: "Ghimire"
+    given-names: "Prajwal"
+    orcid: "https://orcid.org/0000-0003-2884-956X"
+    affiliation: "The Francis Crick Institute; King's College London (KCL-BMEIS); King's College Hospital, London; NAAMII Nepal"
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/prazg/open-pqc"
+keywords:
+  - post-quantum-cryptography
+  - pqc
+  - ml-kem
+  - ml-dsa
+  - x25519
+  - fips-203
+  - fips-204
+  - hybrid-encryption
+  - security
+abstract: >-
+  open-pqc is an open-access, zero-dependency universal post-quantum encryption
+  suite built on Node.js native OpenSSL 3.5+ primitives, providing hybrid
+  X25519 + ML-KEM-1024 encryption, ML-DSA-87 digital signatures, an offline
+  browser workbench, CLI tools, and a self-hosted post-quantum VPN kit.
